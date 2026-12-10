@@ -17,7 +17,9 @@ so the slides look the same in every format.
 Copy this folder into your Claude skills folder:
 
 - Claude Code: `~/.claude/skills/tms-presentation/`
-- claude.ai: zip the folder and upload it under Settings > Capabilities > Skills.
+- claude.ai: upload `dist/tms-presentation.zip` under Settings > Capabilities > Skills
+  (SKILL.md is at the root of that zip). Rebuild it after changes with
+  `git archive --format=zip -o dist/tms-presentation.zip HEAD`.
 
 Python 3.10+ with `pip install python-pptx pillow` (and Playwright for PDF/PNG).
 
