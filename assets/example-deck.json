@@ -1,0 +1,56 @@
+{
+  "title": "Feelr",
+  "lang": "fr",
+  "background": "white",
+  "footer": ["Feelr", "PFE 2026 — Phase 1"],
+  "slides": [
+    {"layout": "cover", "title": "Feelr", "subtitle": "Écouter ensemble, à Lyon", "image": null},
+    {"layout": "contents", "items": ["Brief", "Cible", "Processus", "Concept", "Résultats"]},
+    {"layout": "divider", "number": "01", "title": "Brief"},
+    {"layout": "cards", "caption": "Brief", "title": "Recréer des moments d'écoute\nmusicale partagés.",
+     "cards": [
+       {"title": "Le constat", "text": "On écoute plus de musique que jamais, mais presque toujours seul, au casque."},
+       {"title": "Le problème", "text": "Les lieux d'écoute collective ont disparu ou sont réservés aux initiés."},
+       {"title": "L'opportunité", "text": "Des rendez-vous réguliers, simples et ouverts, autour d'un album."}
+     ]},
+    {"layout": "cards", "caption": "Périmètre",
+     "cards": [
+       {"title": "Services", "bullets": ["Sessions d'écoute", "Discussions", "Playlists partagées"]},
+       {"title": "Phases", "bullets": ["Recherche", "Idéation", "Prototype", "Test", "Lancement"]},
+       {"title": "Livrables", "bullets": ["Identité", "Application", "Kit événement"]}
+     ]},
+    {"layout": "columns", "caption": "Cible", "title": "Trois profils, un même besoin.",
+     "items": [
+       {"title": "L'étudiant curieux", "text": "20 ans, découvre la ville, cherche des sorties peu chères et des gens."},
+       {"title": "La mélomane", "text": "32 ans, écoute des albums entiers, frustrée de ne pas en parler."},
+       {"title": "Le nouvel arrivant", "text": "27 ans, vient d'emménager à Lyon, veut un rituel hebdomadaire."}
+     ]},
+    {"layout": "timeline", "caption": "Processus", "title": "Les étapes du projet.",
+     "ticks": ["Octobre", "Novembre", "Décembre", "Janvier"],
+     "phases": [
+       {"label": "Recherche", "weight": 4, "done": true},
+       {"label": "Idéation", "weight": 1.5, "done": true},
+       {"label": "Brief", "weight": 1.5, "done": true},
+       {"label": "Prototype", "weight": 3, "done": false},
+       {"label": "Tests", "weight": 2, "done": false}
+     ]},
+    {"layout": "split", "caption": "Concept", "title": "Une session,\ntrois temps.",
+     "text": "On arrive, on écoute un album en entier sans parler, puis on échange. Une heure trente, un lieu différent chaque semaine, vingt personnes maximum."},
+    {"layout": "stats", "caption": "Enquête", "title": "Ce que disent les répondants.",
+     "stats": [
+       {"label": "Écoutent seuls", "value": "82%", "trend": "up"},
+       {"label": "Prêts à venir", "value": "64%"},
+       {"label": "Répondants", "value": "28"}
+     ]},
+    {"layout": "chart", "caption": "Enquête", "title": "Format préféré.",
+     "bars": [
+       {"label": "Session", "value": 39, "display": "39%"},
+       {"label": "Atelier", "value": 32, "display": "32%"},
+       {"label": "Concert", "value": 18, "display": "18%"},
+       {"label": "Autre", "value": 11, "display": "11%", "highlight": false}
+     ],
+     "text": "La session d'écoute arrive en tête, devant l'atelier. N = 28, choix unique."},
+    {"layout": "statement", "caption": "Ambition", "text": "Faire de l'écoute un moment social, pas une activité solitaire."},
+    {"layout": "contact", "caption": "Contact", "lines": ["Ibrahima Keita", "feelr.fr"]}
+  ]
+}
