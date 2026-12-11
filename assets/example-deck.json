@@ -2,7 +2,7 @@
   "title": "Feelr",
   "lang": "fr",
   "background": "white",
-  "footer": ["Feelr", "PFE 2026 — Phase 1"],
+  "footer": ["Feelr", "PFE 2026, phase 1"],
   "slides": [
     {"layout": "cover", "title": "Feelr", "subtitle": "Écouter ensemble, à Lyon", "image": null},
     {"layout": "contents", "items": ["Brief", "Cible", "Processus", "Concept", "Résultats"]},
@@ -50,7 +50,7 @@
        {"label": "Autre", "value": 11, "display": "11%", "highlight": false}
      ],
      "text": "La session d'écoute arrive en tête, devant l'atelier. N = 28, choix unique."},
-    {"layout": "statement", "caption": "Ambition", "text": "Faire de l'écoute un moment social, pas une activité solitaire."},
+    {"layout": "statement", "caption": "Ambition", "text": "Faire de l'écoute un moment qu'on partage."},
     {"layout": "contact", "caption": "Contact", "lines": ["Ibrahima Keita", "feelr.fr"]}
   ]
 }

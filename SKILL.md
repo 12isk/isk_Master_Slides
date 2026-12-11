@@ -20,6 +20,7 @@ each deck belong to its own subject, read like an editor wrote it, and leave not
 | `reference/composition.md` | Steps 3-4 (story, layouts, typography in use), and when the contact sheet shows a rhythm problem |
 | `reference/editorial-review.md` | Step 6, before the first render |
 | `reference/quality-control.md` | Steps 8-14, until delivery (inspection, scorecard, audit.md template) |
+| `reference/anti-slop.md` | A one-page reminder; the files above hold the method |
 | `reference/style.md` | When checking geometry or rebuilding by hand in another tool |
 | `assets/example-deck.json` | To see the schema. Its sequence is not a template |
 
@@ -88,6 +89,7 @@ For a deck the user already has, audit it first and choose the mode in compositi
 ```json
 {
   "title": "Project name",
+  "author": "",                   // optional; written to the PowerPoint file properties
   "lang": "fr",
   "direction": { "audience": "...", "purpose": "...", "context": "...", "perspective": "...",
                  "references": "...", "rhythm": "...", "relationship": "..." },  // ignored by renderers
@@ -194,10 +196,11 @@ The full procedure, scorecard and audit template are in `reference/quality-contr
 - Numbers and quotes match the user's source exactly; unverified items are listed.
 - Images fill their boxes (cropped, never stretched), radius 15; placeholders are listed slide by slide.
 - Score >= 14/16, no criterion at 0, no critical error.
+- Files carry no generation commentary in text, notes or properties; keep real credits and required disclosures.
 Tell the user where the output is (Figma page name, or file paths), the score, and what still needs an image.
 
 ## Credits
 
 Art direction, the review passes and the anti-slop checks adapt principles from
 [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)),
-CC BY 4.0, rewritten for presentations. Keep this credit in copies of the skill.
+CC BY 4.0, rewritten for presentations (see `CREDITS.md`). Keep this credit in copies of the skill.

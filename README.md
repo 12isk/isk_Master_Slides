@@ -1,6 +1,6 @@
 # isk_Master_Slides
 
-A Claude skill (TMS_Presentation) that turns notes on any subject into a presentation in the
+TMS_Presentation is a skill that turns notes on any subject into a presentation in the
 TMS case-study style: Swiss and typographic, one typeface and weight, 1920 x 1080, 44/40 px margins,
 15 px image corners, on any background colour (white, black, gray or any hex).
 
@@ -18,9 +18,8 @@ reads as designed for its subject rather than as a template filled with new word
 
 ## Install
 
-- Claude Code: copy (or clone) this folder to `~/.claude/skills/tms-presentation/`.
-- claude.ai: upload `dist/tms-presentation.zip` under Settings > Capabilities > Skills
-  (SKILL.md is at the root of that zip).
+Put the folder in your assistant's skills directory as `tms-presentation/`, or upload
+`dist/tms-presentation.zip` where skills are uploaded (SKILL.md is at the root of that zip).
 
 Python 3.10+ with `pip install python-pptx pillow`. Playwright with Chromium for PDF/PNG and for
 the measured checks (`pip install playwright` then `playwright install chromium`).
@@ -29,8 +28,8 @@ Helvetica, then Arial.
 
 ## Use
 
-Ask Claude for "a TMS presentation about …" or run `/tms-presentation`, then give your notes,
-a colour and, optionally, an image folder. Claude follows the pipeline in `SKILL.md`:
+Ask for "a TMS presentation about …" or run `/tms-presentation`, then give your notes,
+a colour and, optionally, an image folder. The skill follows the pipeline in `SKILL.md`:
 
 1. brief and sources, 2. art direction, 3. narrative, 4. layouts, 5. deck.json,
 6. editorial audit, 7. render, 8. contact sheet, 9. every slide at full size,
@@ -60,8 +59,10 @@ python scripts/render_figma.py deck.json figma-payloads
 | `reference/composition.md` | Slide functions, rhythm, when each layout is justified, typography in use |
 | `reference/editorial-review.md` | Writing patterns to question in FR and EN, conventions, fact integrity |
 | `reference/quality-control.md` | Inspection procedure, scorecard, critical errors, audit template |
+| `reference/anti-slop.md` | One-page summary of the anti-slop rules, linking to the files above |
 | `scripts/tms_check.py` | Deterministic checks and review flags (see below) |
 | `scripts/contact_sheet.py` | All slides on one image |
+| `scripts/check_deck.py` | Earlier copy check, kept for compatibility: now runs the copy rules of `tms_check.py` |
 | `assets/example-deck.json` | Example using the common layouts |
 | `tests/` | Coverage deck (all 14 layouts), checker regression deck, `run_tests.py` |
 
@@ -88,7 +89,7 @@ image paths).
 
 Run the tests with `python tests/run_tests.py`.
 
-## Build the claude.ai zip
+## Build the zip
 
 The zip is built from the committed files, with `dist/`, `tests/` and the git files left out
 (see `.gitattributes`):
@@ -106,4 +107,4 @@ Art direction, the review passes and the anti-slop checks adapt principles from
 ([@heydamir](https://x.com/heydamir)), licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The adapted material was rewritten for
 presentation design; web-specific parts (spacing tokens, icons, motion, hero scenes, story videos)
-were not carried over. Each adapted reference file names what was changed.
+were not carried over. Each adapted reference file names what was changed; see also `CREDITS.md`.
