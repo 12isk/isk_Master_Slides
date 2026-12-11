@@ -14,6 +14,7 @@ Files in this skill (paths relative to this SKILL.md):
 - `scripts/tms_layout.py` is the layout engine: 14 layouts, exact geometry.
 - `scripts/render_figma.py`, `scripts/render_pptx.py`, `scripts/render_html.py` are the renderers.
 - `reference/style.md` is the full style spec (for checking work, or rebuilding by hand in another tool).
+- `reference/anti-slop.md` holds the rules against a template look, and `scripts/check_deck.py` flags them.
 - `assets/example-deck.json` is a complete example using every common layout.
 
 ## Defaults (agreed with the user)
@@ -37,9 +38,10 @@ Files in this skill (paths relative to this SKILL.md):
    Use the chapter names that fit the subject (the case study used Brief, Scope, Process, Concept, Results).
    Show the plan as a short numbered list (slide, layout, one-line point) only when the deck is longer than
    about 15 slides or the material is ambiguous; otherwise go straight on.
-3. **Write `deck.json`** in the working folder (schema below). Pick each slide's layout from the catalogue.
+3. **Read `reference/anti-slop.md`**, then **write `deck.json`** in the working folder (schema below). Pick each slide's layout from the catalogue.
    Respect the writing rules below; they are what makes the style.
-4. **Check the theme**: `python scripts/tms_theme.py "<colour>"`. Confirm the text colour is the one you expect.
+4. **Check the copy**: `python scripts/check_deck.py deck.json`, and fix what it flags unless it is
+   the user's own quote or a proper name. Then **check the theme**: `python scripts/tms_theme.py "<colour>"`. Confirm the text colour is the one you expect.
 5. **Render** (all three read the same deck.json):
    - Figma: see "Figma" below.
    - PowerPoint: `python scripts/render_pptx.py deck.json out.pptx` (needs `pip install python-pptx pillow`).
@@ -55,6 +57,7 @@ Files in this skill (paths relative to this SKILL.md):
 ```json
 {
   "title": "Project name",
+  "author": "",                   // optional; written to the PowerPoint file properties
   "lang": "fr",
   "background": "white",          // white | black | gray | any hex, e.g. "#1E3A8A"
   "accent": null,                 // optional; default orange #E04700 on neutral backgrounds only
@@ -143,4 +146,6 @@ which lists every measurement. Keep 16:9; on a 960 x 540 pt page divide every px
 - Images fill their boxes (cropped, never stretched), radius 15.
 - Placeholders that remain are listed for the user, slide by slide.
 - Numbers and quotes match the user's source exactly.
+- The anti-slop pass is done: no generic title, filler image or invented claim.
+- Files carry no tool or assistant credit in text, speaker notes or properties.
 Tell the user where the output is (Figma page name, or file paths) and what still needs an image.

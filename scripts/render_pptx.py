@@ -8,12 +8,14 @@ Needs: pip install python-pptx pillow
 import json
 import os
 import sys
+from datetime import datetime, timezone
 
 from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
@@ -154,6 +156,20 @@ def add_image(slide, s):
                             "name": (s.get("name") or "Image") + " (placeholder)"})
 
 
+def clean_properties(prs, deck):
+    """Replace the python-pptx template metadata with the deck's own."""
+    rels = prs.part.package._rels
+    for rid, rel in list(rels.items()):
+        if rel.reltype == RT.THUMBNAIL:
+            rels.pop(rid)
+    cp = prs.core_properties
+    cp.title = deck.get("title", "")
+    cp.author = cp.last_modified_by = deck.get("author", "")
+    cp.comments = cp.subject = cp.keywords = cp.category = ""
+    cp.revision = 1
+    cp.created = cp.modified = datetime.now(timezone.utc).replace(tzinfo=None)
+
+
 def render(deck_path, out_path):
     with open(deck_path, encoding="utf-8") as f:
         deck = json.load(f)
@@ -171,6 +187,7 @@ def render(deck_path, out_path):
             {"rect": add_rect, "image": add_image}.get(s["type"], lambda sd, x: add_text(sd, x, font))(slide, s)
         if sl.get("notes"):
             slide.notes_slide.notes_text_frame.text = sl["notes"]
+    clean_properties(prs, deck)
     prs.save(out_path)
     return out_path
 

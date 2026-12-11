@@ -1,6 +1,6 @@
 # isk_Master_Slides
 
-A Claude skill (TMS_Presentation) that turns notes on any subject into a presentation in the
+TMS_Presentation is a skill that turns notes on any subject into a presentation in the
 TMS case-study style: Swiss and typographic, one typeface and weight, 1920 x 1080, 44/40 px margins,
 15 px image corners, on any background colour (white, black, gray or any hex).
 
@@ -14,18 +14,17 @@ so the slides look the same in every format.
 
 ## Install
 
-Copy this folder into your Claude skills folder:
+Copy this folder into your skills folder:
 
-- Claude Code: `~/.claude/skills/tms-presentation/`
-- claude.ai: upload `dist/tms-presentation.zip` under Settings > Capabilities > Skills
-  (SKILL.md is at the root of that zip). Rebuild it after changes with
-  `git archive --format=zip -o dist/tms-presentation.zip HEAD`.
+Put the folder in your assistant's skills directory as `tms-presentation/`, or upload
+`dist/tms-presentation.zip` where skills are uploaded (SKILL.md is at the root of that zip).
+Rebuild the zip after changes with `git archive --format=zip -o dist/tms-presentation.zip HEAD`.
 
 Python 3.10+ with `pip install python-pptx pillow` (and Playwright for PDF/PNG).
 
 ## Use
 
-Ask Claude for "a TMS presentation about …" or run `/tms-presentation`, then give your notes,
+Ask for "a TMS presentation about …" or run `/tms-presentation`, then give your notes,
 a colour and, optionally, an image folder. See `SKILL.md` for the workflow, `reference/style.md`
 for every measurement and `assets/example-deck.json` for a full example.
 

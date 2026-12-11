@@ -1,0 +1,51 @@
+# Anti-slop pass
+
+A clean deck can still look machine-made. Run this on deck.json before rendering and on the
+exported slides after. Where a rule here disagrees with style.md, style.md wins.
+
+## Direction
+
+Write three lines before the first slide, from the user's material only.
+
+- **Subject**: what it is and who it is for, in one plain sentence.
+- **World**: the place or material it belongs to. It guides colour (if the user has none) and images.
+- **Moment**: the one or two slides that carry the richest image or chart. The rest stay quiet.
+
+## Copy
+
+- Titles say something only this project could say. If another project could use it, rewrite it.
+- Use the user's own words and facts. No invented figures, quotes, names or claims.
+- No hype: seamless, unlock, supercharge, revolutionary, game-changing, innovative.
+- No "not X, but Y". State Y.
+- No groups of three out of habit. Use the number of points the material has.
+- No em dashes, emoji or exclamation marks.
+- A change names its comparison: "+12% vs last month".
+- A claim nobody can check gets confirmed with the user or cut.
+
+## Images
+
+- Each image shows something true about the subject: the product, the place, the people, the object.
+- No blobs, orbs, nebulas, floating cubes, holograms, glowing brains or robots, unless the subject is one.
+- No gradients, glows or decorative shapes.
+- No text, fake logos or fake interface inside an image.
+- One subject per image, one visual style for the whole deck.
+- No suitable image: keep the placeholder and list it for the user.
+
+## Charts and figures
+
+- Pick the layout from the data: trend, comparison or a few key numbers.
+- One highlighted bar. The others stay muted.
+- A stat card holds a label and a number. Nothing added to fill it.
+
+## Rhythm
+
+- Vary layouts. Never use `cards` or `columns` three slides in a row.
+- Fill the number of cards the content needs, not the number the layout allows.
+
+## Check
+
+`python scripts/check_deck.py deck.json` flags the mechanical signs. It cannot judge whether a
+title is generic or an image is true, so read every slide as well.
+
+---
+Adapted from unslop. See CREDITS.md.
