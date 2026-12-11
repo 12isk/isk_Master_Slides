@@ -136,7 +136,14 @@ def add_image(slide, s):
         from PIL import Image
         with Image.open(src) as im:
             iw, ih = im.size
-        pic = slide.shapes.add_picture(src, emu(s["x"]), emu(s["y"]), emu(s["w"]), emu(s["h"]))
+            fmt = im.format
+            data = src
+            if fmt not in ("JPEG", "PNG", "GIF", "BMP", "TIFF"):  # e.g. WebP, AVIF: PowerPoint cannot embed them
+                import io
+                data = io.BytesIO()
+                im.save(data, "PNG")
+                data.seek(0)
+        pic = slide.shapes.add_picture(data, emu(s["x"]), emu(s["y"]), emu(s["w"]), emu(s["h"]))
         box, img = s["w"] / s["h"], iw / ih
         if img > box:   # too wide: crop sides
             c = (1 - box / img) / 2

@@ -33,19 +33,21 @@ def data_uri(path):
 
 def shape_html(s, font):
     box = f"left:{s['x']:.1f}px;top:{s['y']:.1f}px;width:{s['w']:.1f}px;"
+    meta = f'data-name="{html.escape(s.get("name") or s["type"])}" data-h="{s["h"]:.1f}"'
     if s["type"] == "rect":
-        return (f'<div class="r" style="{box}height:{s["h"]:.1f}px;background:{css_color(s["fill"])};'
+        return (f'<div class="r" {meta} style="{box}height:{s["h"]:.1f}px;background:{css_color(s["fill"])};'
                 f'border-radius:{s["radius"]}px"></div>')
     if s["type"] == "image":
         rad = f"border-radius:{s.get('radius', 0)}px;"
         if s.get("src") and os.path.exists(s["src"]):
-            return (f'<div class="r" style="{box}height:{s["h"]:.1f}px;{rad}background:url({data_uri(s["src"])}) '
+            return (f'<div class="r i" {meta} style="{box}height:{s["h"]:.1f}px;{rad}background:url({data_uri(s["src"])}) '
                     f'center/cover no-repeat"></div>')
-        return f'<div class="r" style="{box}height:{s["h"]:.1f}px;{rad}background:{css_color(s["placeholder"])}"></div>'
+        return (f'<div class="r i placeholder" {meta} style="{box}height:{s["h"]:.1f}px;{rad}'
+                f'background:{css_color(s["placeholder"])}"></div>')
     size, lh, ls = STYLES[s["style"]]
     runs = s.get("runs") or [{"text": s.get("text", ""), "color": s["color"]}]
     inner = "".join(f'<span style="color:{css_color(r["color"])}">{html.escape(r["text"])}</span>' for r in runs)
-    return (f'<div class="t" style="{box}font-size:{size}px;line-height:{lh}px;letter-spacing:{ls / 100}em;'
+    return (f'<div class="t" {meta} data-style="{s["style"]}" style="{box}font-size:{size}px;line-height:{lh}px;letter-spacing:{ls / 100}em;'
             f'text-align:{s.get("align", "left")}">{inner}</div>')
 
 

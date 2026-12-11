@@ -1,0 +1,54 @@
+{
+  "title": "TMS layout coverage",
+  "lang": "en",
+  "background": "gray",
+  "direction": {
+    "audience": "Maintainers of this skill checking a release",
+    "purpose": "Show that each of the 14 layouts still renders inside the safe area",
+    "context": "The skill's own geometry: margins, columns, type scale",
+    "perspective": "One deck exercises every layout once, so a regression is visible on the contact sheet",
+    "references": "reference/style.md measurements",
+    "rhythm": "One slide per layout, in catalogue order",
+    "relationship": "Placeholders stand in for images; text describes what each layout is for"
+  },
+  "footer": ["TMS_Presentation", "Layout coverage"],
+  "slides": [
+    {"layout": "cover", "name": "01 cover", "title": "Fourteen layouts", "subtitle": "One engine,\nthree renderers"},
+    {"layout": "contents", "name": "02 contents", "items": ["Structure", "Content", "Data", "Close"]},
+    {"layout": "divider", "name": "03 divider", "number": "01", "title": "Structure"},
+    {"layout": "cards", "name": "04 cards", "caption": "Structure", "title": "Cards hold two to four\nparallel items with images",
+     "cards": [
+       {"title": "Image first", "text": "Each card opens with its own picture, 15 px corners."},
+       {"title": "Then a title", "text": "Card titles sit 28 px under the image."},
+       {"title": "Then the text", "text": "Card text is set at 50% of the text colour."}
+     ]},
+    {"layout": "columns", "name": "05 columns", "caption": "Structure", "title": "Columns hold text-only items",
+     "items": [
+       {"title": "Margins", "text": "44 px at the sides, 40 px at top and bottom."},
+       {"title": "Gutter", "text": "24 px between a text column and an image."},
+       {"title": "Gap", "text": "32 px between cards in a row."}
+     ]},
+    {"layout": "split", "name": "06 split", "caption": "Content", "title": "A split gives one idea\none tall image",
+     "text": "The paragraph sits in the left column and the image fills the right side from the top margin to the bottom margin."},
+    {"layout": "image-right", "name": "07 image-right", "caption": "Content", "title": "Image-right pairs a question\nwith one supporting image",
+     "text": "The image sits in the third column and meets the bottom margin."},
+    {"layout": "timeline", "name": "08 timeline", "caption": "Data", "title": "Phases sized by duration",
+     "ticks": ["January", "February", "March", "April"], "today_label": "Today",
+     "phases": [{"label": "Research", "weight": 3, "done": true}, {"label": "Design", "weight": 2, "done": true},
+                {"label": "Build", "weight": 3, "done": false}, {"label": "Review", "weight": 1, "done": false}]},
+    {"layout": "grid", "name": "09 grid", "caption": "Data", "title": "Sessions done and to come",
+     "cells": [{"label": "Week 1", "value": "Kick-off", "done": true}, {"label": "Week 2", "value": "Interviews", "done": true},
+               {"label": "Week 3", "value": "Synthesis", "done": true}, {"label": "Week 4", "value": "Concepts", "done": false},
+               {"label": "Week 5", "value": "Prototype", "done": false}, {"label": "Week 6", "value": "Test", "done": false}]},
+    {"layout": "stats", "name": "10 stats", "caption": "Data", "title": "The system in three numbers",
+     "stats": [{"label": "Layouts", "value": "14"}, {"label": "Renderers", "value": "3"}, {"label": "Typefaces", "value": "1"}]},
+    {"layout": "chart", "name": "11 chart", "caption": "Data", "title": "Type sizes from H1 to H6",
+     "bars": [{"label": "H1", "value": 100}, {"label": "H2", "value": 60}, {"label": "H3", "value": 48},
+              {"label": "H4", "value": 34}, {"label": "H5", "value": 28}, {"label": "H6", "value": 24}],
+     "text": "Sizes in px on the 1920 x 1080 canvas."},
+    {"layout": "awards", "name": "12 awards", "caption": "Close", "title": "Recognition cards",
+     "items": [{"name": "First item", "date": "2026"}, {"name": "Second item", "date": "2025"}]},
+    {"layout": "statement", "name": "13 statement", "caption": "Close", "text": "Every layout stays inside the 44/40 safe area."},
+    {"layout": "contact", "name": "14 contact", "caption": "Contact", "lines": ["github.com/12isk/isk_Master_Slides"]}
+  ]
+}

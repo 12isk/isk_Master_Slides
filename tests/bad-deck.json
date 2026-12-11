@@ -1,0 +1,16 @@
+{
+  "title": "Checker regression deck",
+  "lang": "en",
+  "background": "not-a-colour",
+  "font": "Comic Sans MS",
+  "slides": [
+    {"layout": "cover", "title": "Lorem ipsum"},
+    {"layout": "cards", "caption": "Overview", "title": "More than just a product: it's not just a tool, it's a movement",
+     "cards": [{"title": "A"}, {"title": "B"}, {"title": "C"}, {"title": "D"}, {"title": "E"}]},
+    {"layout": "split", "caption": "Context", "title": "In today's fast-paced world, we unlock seamless experiences!", "image": "missing.jpg",
+     "subtitel": "typo"},
+    {"layout": "statement", "text": "Innovation. Impact. Transformation."},
+    {"layout": "columns", "caption": "TODO", "title": "Our ecosystem", "items": [{"title": "x", "text": "[insert text]"}]},
+    {"layout": "stats", "caption": "Survey", "title": "What respondents said", "stats": [{"label": "Agree", "value": "82%"}]}
+  ]
+}

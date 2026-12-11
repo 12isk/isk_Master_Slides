@@ -3,6 +3,9 @@
 Measured from the Case Study template (Figma file "Witness (IA)", page "Case Study").
 All values are px on a 1920 x 1080 slide. For a 960 x 540 pt page (PowerPoint, Keynote) divide by 2.
 
+This file fixes the geometry. How to use it (which layout when, rhythm, line breaks, review) is in
+`composition.md`, `editorial-review.md` and `quality-control.md`; nothing there changes a measurement.
+
 ## Canvas
 
 | Item | Value |
